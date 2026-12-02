@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../demo_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'post.dart';
 
 class PostCard extends StatefulWidget {
@@ -35,7 +35,7 @@ class _PostCardState extends State<PostCard> {
     setState(() {
       comments.add(
         Comment(
-          username: DemoAuth.currentUsername ?? 'Guest',
+          username: FirebaseAuth.instance.currentUser?.email ?? 'Guest',
           text: text,
         ),
       );
